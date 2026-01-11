@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الثعبان العربية</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">لعبة الثعبان</a>
+            <div class="nav-links">
+                {% if current_user.is_authenticated %}
+                    <span>مرحباً، {{ current_user.username }}</span>
+                    <a href="{{ url_for('logout') }}">تسجيل الخروج</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">تسجيل الدخول</a>
+                    <a href="{{ url_for('register') }}">إنشاء حساب</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

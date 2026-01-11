@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="game-container">
+    <div class="stats">
+        <div>النقاط: <span id="score">0</span></div>
+        <div>أعلى نتيجة: <span id="highScore">{{ user.high_score }}</span></div>
+    </div>
+    
+    <div class="difficulty-selector">
+        <label>مستوى الصعوبة:</label>
+        <select id="difficulty">
+            <option value="easy">سهل</option>
+            <option value="medium" selected>متوسط</option>
+            <option value="hard">صعب</option>
+        </select>
+    </div>
+
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    
+    <div style="margin-top: 20px;">
+        <button id="startBtn" class="btn" style="width: auto; padding: 10px 40px;">ابدأ اللعب</button>
+    </div>
+    
+    <div style="margin-top: 20px; color: #888;">
+        استخدم أسهم لوحة المفاتيح للتحكم في الثعبان
+    </div>
+
+    <div class="leaderboard" style="margin-top: 30px; background: #2c2c2c; padding: 20px; border-radius: 10px;">
+        <h3>لوحة المتصدرين</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid #444;">
+                    <th>اللاعب</th>
+                    <th>النتيجة</th>
+                    <th>الصعوبة</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for score_obj, user_obj in top_scores %}
+                <tr style="border-bottom: 1px solid #333;">
+                    <td>{{ user_obj.username }}</td>
+                    <td>{{ score_obj.score }}</td>
+                    <td>{{ score_obj.difficulty }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+{% endblock %}
